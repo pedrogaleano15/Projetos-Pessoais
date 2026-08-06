@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const User = require('../models/User'); // Importa o novo modelo de User
+const User = require('../models/user'); // Importa o novo modelo de User
 
 // Rota de cadastro de usuário (POST /api/users/cadastro)
 router.post('/cadastro', async (req, res) => {

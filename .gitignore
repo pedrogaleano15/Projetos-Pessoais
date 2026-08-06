@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache e bytecode do Python
+__pycache__/
+*.pyc
+
+# Banco de dados local (SQLite) e instância do Flask
+instance/
+*.db
+
+# Variáveis de ambiente / segredos
+.env
+.env.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# Arquivos de editor/SO
+.vscode/
+.DS_Store
+Thumbs.db

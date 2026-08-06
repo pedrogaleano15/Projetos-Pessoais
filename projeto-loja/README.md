@@ -1,57 +1,45 @@
-# Projeto Loja Virtual (Node.js/Express - Em Desenvolvimento)
+# Projeto Loja Virtual (Node.js/Express) — em desenvolvimento
 
-Este é um projeto **(em andamento)** para criar o backend de uma loja virtual simples, utilizando Node.js e o framework Express.js.
+Back-end de uma loja virtual simples, com Node.js e Express, usando MongoDB (via Mongoose) para persistir usuários. O front-end é HTML/CSS/JS puro, servido como arquivos estáticos pelo próprio Express.
 
-**(Adicione uma breve descrição do objetivo da loja, se já tiver uma ideia, ex: venda de camisetas, eletrônicos, etc.)**
+**Status:** incompleto / projeto de estudo.
 
-**Status:** Incompleto.
+## Funcionalidades implementadas
 
-## Funcionalidades Planejadas (ou Implementadas)
+* API de produtos: listar (`GET /api/produtos`) e adicionar (`POST /api/produtos`) — atualmente em memória (lista fixa no `server.js`, não persistida no banco).
+* API de usuários com MongoDB/Mongoose: cadastro (`POST /api/users/cadastro`) e login (`POST /api/users/login`), com papel de usuário (`role`: `comprador` ou `vendedor`).
+* Front-end básico (`public/`) com menu, formulários de login/cadastro/produto e um carrinho de compras salvo no `localStorage` do navegador.
 
-* (Exemplo) API REST para gerenciamento de produtos.
-* (Exemplo) Sistema de autenticação de usuários (registro/login).
-* (Exemplo) Carrinho de compras.
-* (Exemplo) Integração com banco de dados (ex: MongoDB com Mongoose, PostgreSQL com Sequelize).
-* Servir arquivos estáticos para o frontend (`public/`).
+## Tecnologias utilizadas
 
-## Tecnologias Utilizadas (Prováveis)
+* **Node.js** + **Express** — servidor HTTP e API REST.
+* **Mongoose** — modelagem e conexão com **MongoDB**.
+* **body-parser** — parsing do corpo das requisições.
+* **HTML/CSS/JavaScript puro** — front-end.
 
-* **Node.js:** Ambiente de execução JavaScript no servidor.
-* **Express.js:** Framework web para Node.js.
-* **(Preencha)** Ex: **MongoDB** com **Mongoose** (Se estiver usando MongoDB).
-* **(Preencha)** Ex: **PostgreSQL** com **Sequelize** (Se estiver usando SQL).
-* **(Preencha)** Ex: **JWT** (Para autenticação).
-* **(Preencha)** Outras dependências listadas no `package.json`.
-* **HTML/CSS/JavaScript:** Para o frontend básico.
+## Estrutura do projeto
 
-## Estrutura do Projeto
+* `server.js` — ponto de entrada da aplicação Express, rotas de produtos e conexão com o MongoDB.
+* `models/user.js` — schema Mongoose do usuário (`nome`, `email`, `senha`, `role`).
+* `routes/userRoutes.js` — rotas de cadastro e login de usuário.
+* `public/` — front-end estático (`index.html`, `script.js`, `style.css`).
 
-* `server.js`: Ponto de entrada da aplicação Express.
-* `package.json`: Lista as dependências e scripts do projeto.
-* `package-lock.json`: Fixa as versões das dependências.
-* `models/`: Define os esquemas/modelos do banco de dados (ex: `user.js`).
-* `routes/`: Define as rotas da API (ex: `userRoutes.js`).
-* `public/`: Contém os arquivos estáticos do frontend (`index.html`, `script.js`, `style.css`).
-* `node_modules/`: Pasta com as dependências instaladas (ignorada pelo `.gitignore`).
+## Instalação e execução
 
-## Instalação e Execução (Instruções Preliminares)
+```bash
+cd projeto-loja
+npm install
+npm start
+```
 
-1.  **Navegue até a pasta do projeto:**
-    ```bash
-    cd caminho/para/Projetos-Pessoais/projeto-loja
-    ```
+Acesse `http://localhost:3000` no navegador.
 
-2.  **Instale las dependencias:** (Certifique-se de ter Node.js e npm instalados)
-    ```bash
-    npm install
-    ```
-    *(Este comando lê o `package.json` e baixa as bibliotecas necessárias para a pasta `node_modules`).*
+## Limitações conhecidas / próximos passos
 
-3.  **Execute a aplicação (Exemplo):**
-    ```bash
-    node server.js
-    # Ou use um script definido no package.json, ex: npm start / npm run dev
-    ```
-    *(Como o projeto está incompleto, este passo pode não funcionar completamente).*
+* As senhas de usuário são comparadas em texto puro em `routes/userRoutes.js` — diferente do `projeto-login`, este projeto ainda **não** faz hash de senha (ex.: com bcrypt). É o próximo passo natural de segurança.
+* O token retornado no login é um valor fixo de exemplo (`'seu_token_de_autenticacao'`), não um JWT real — não há verificação de sessão nas rotas.
+* Os produtos vivem em um array em memória no `server.js`, então são perdidos a cada reinício do servidor (ainda não usam o MongoDB).
 
-4.  Acesse o endereço fornecido no terminal (geralmente `http://localhost:PORTA`, onde a porta é definida no `server.js`).
+## Aviso de segurança
+
+A string de conexão do MongoDB Atlas em `server.js` está com usuário e senha embutidos diretamente no código-fonte. Isso **não é seguro** para um repositório público: qualquer pessoa com acesso ao código consegue ler as credenciais do banco. Recomenda-se fortemente trocar a senha desse usuário no MongoDB Atlas e, em seguida, mover a string de conexão para uma variável de ambiente (ex.: usando um pacote como `dotenv` e um arquivo `.env` não versionado), lendo o valor via `process.env.MONGO_URI` em vez de deixá-lo fixo no código.
