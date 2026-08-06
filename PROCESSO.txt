@@ -1,0 +1,69 @@
+PROCESSO DO PROJETO — Projetos-Pessoais
+=========================================================
+
+1. HISTÓRICO DE CRIAÇÃO
+------------------------
+- 2025-10-19: Primeiro commit; remoção do README padrão gerado pelo GitHub.
+- 2025-10-19: Versão final de um sistema de login usando Flask
+  (projeto-login).
+- 2025-10-19: Estrutura inicial do projeto-loja (marcado como incompleto).
+- 2025-10-20: Adição dos requirements restantes.
+
+2. REVISÃO DE 2026-08-06
+--------------------------
+O que cada subprojeto é:
+- projeto-login: aplicação Flask com SQLite (via Flask-SQLAlchemy),
+  Flask-Login para sessões e Flask-Bcrypt para hash de senha, templates
+  Jinja2/Bootstrap. Fluxo de registro/login/logout/painel protegido.
+  Funcionalmente sólido.
+- projeto-loja: backend Node/Express para uma loja virtual, em andamento.
+  Express + Mongoose/MongoDB para usuários, lista de produtos em memória,
+  frontend em HTML/JS puro com carrinho via localStorage.
+
+ALERTA DE SEGURANÇA (importante, NÃO corrigido automaticamente):
+projeto-loja/server.js (linha 11) tinha uma STRING DE CONEXÃO DO MONGODB
+ATLAS COM USUÁRIO E SENHA EM TEXTO PURO
+(pedrogaleanomorais_db_user:pedro) escrita diretamente no código-fonte, já
+commitada e já pública no repositório do GitHub. Essa credencial permanece
+visível no histórico do Git mesmo que o arquivo atual seja corrigido depois
+— por isso NÃO foi reescrita automaticamente para variável de ambiente
+nesta revisão (o código também não lia de variáveis de ambiente de forma
+compatível). RECOMENDAÇÃO FORTE: trocar a senha desse usuário no MongoDB
+Atlas o quanto antes; depois disso, migrar a string de conexão para uma
+variável de ambiente (.env) é uma correção segura e simples de se fazer.
+
+Outro ponto sinalizado (não corrigido, fora do escopo desta revisão):
+routes/userRoutes.js compara senhas em texto puro, sem hash — uma
+fragilidade real e separada da credencial exposta, documentada no README
+como "limitação conhecida" em vez de corrigida silenciosamente, já que
+mexer na lógica de autenticação não fazia parte do escopo desta passagem.
+
+Bugs reais encontrados e corrigidos:
+- routes/userRoutes.js fazia require('../models/User'), mas o arquivo real
+  é models/user.js (minúsculo) — funciona no Windows/macOS mas quebra em
+  sistemas de arquivo sensíveis a maiúsculas/minúsculas (Linux, a maioria
+  dos ambientes de deploy). Caminho do require corrigido.
+- package.json do projeto-loja apontava "main" para um index.js
+  inexistente; corrigido para server.js.
+- requirements.txt do projeto-login estava salvo em UTF-16LE (provavelmente
+  gerado via PowerShell sem "-Encoding utf8"), o que pode quebrar
+  "pip install -r"; convertido para UTF-8 com o mesmo conteúdo.
+
+Organização do repositório:
+- projeto-loja/node_modules (1967 arquivos) estava versionado no Git;
+  destravado do controle de versão via "git rm -r --cached".
+- __pycache__/app.cpython-313.pyc e instance/users.db (banco SQLite com 2
+  usuários de teste reais, com senha em hash bcrypt) do projeto-login
+  também estavam versionados; destravados.
+- Criado .gitignore na raiz do repositório (não existia nenhum antes),
+  cobrindo node_modules/, __pycache__/, *.pyc, instance/, *.db, .env e
+  arquivos de sistema/editor.
+
+Documentação:
+- Criado README.md na raiz apresentando o repositório como uma coleção de
+  projetos pessoais, com link e descrição de cada subprojeto.
+- README.md melhorado dentro de cada subprojeto: o que faz, stack
+  tecnológica, como instalar/rodar, e limitações conhecidas.
+
+Commit: f640756 — "Adiciona READMEs, .gitignore e corrige bugs nos dois
+projetos"
